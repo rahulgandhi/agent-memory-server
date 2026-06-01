@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "ams",
+      "args": ["stdio"],
+      "env": {
+        "AMS_DATABASE_PATH": "~/.local/share/agent-memory-server/memories.db"
+      }
+    }
+  }
+}

@@ -33,6 +33,14 @@ AMS_TOKEN=your-shared-secret ams serve
 - **CLI maintenance:** List, confirm, edit, and forget memories without a dashboard
 - **Local-first:** SQLite database you own and control
 
+## MCP Tools
+
+| Tool | Description |
+|------|-------------|
+| `remember` | Store a new memory with scope, tags, and source |
+| `recall` | Search for relevant memories by semantic query |
+| `forget` | Remove a memory from future recall by ID |
+
 ## MCP Client Configuration
 
 ### Local stdio (Claude Desktop, etc.)
@@ -63,6 +71,21 @@ AMS_TOKEN=your-shared-secret ams serve
 }
 ```
 
+See [docs/mcp-clients.md](docs/mcp-clients.md) for detailed setup with custom database paths, project defaults, and more.
+
+## CLI Commands
+
+| Command | Description |
+|---------|-------------|
+| `ams stdio` | Start MCP server in local stdio mode |
+| `ams serve` | Start MCP server in remote HTTP mode |
+| `ams remember <content>` | Store a new memory |
+| `ams recall <query>` | Search for relevant memories |
+| `ams forget <id>` | Remove a memory from future recall |
+| `ams list` | List stored memories (supports `--stale`, `--scope`, `--tags`) |
+| `ams confirm <id>` | Confirm a memory (reset confidence to 1.0) |
+| `ams edit <id> <content>` | Edit a memory's content |
+
 ## Configuration
 
 | Variable | Description | Default |
@@ -70,13 +93,24 @@ AMS_TOKEN=your-shared-secret ams serve
 | `AMS_DATABASE_PATH` | SQLite database file path | `~/.local/share/agent-memory-server/memories.db` |
 | `AMS_HOST` | Remote server bind host | `127.0.0.1` |
 | `AMS_PORT` | Remote server bind port | `3100` |
-| `AMS_TOKEN` | Bearer token for remote auth | (none — required for remote mode) |
+| `AMS_TOKEN` | Bearer token for remote auth | _(none — required for remote mode)_ |
 | `AMS_PERSONAL_ID` | Default personal identity | OS username |
-| `AMS_PROJECT_ID` | Default project scope key | (none) |
+| `AMS_PROJECT_ID` | Default project scope key | _(none)_ |
+| `AMS_EMBEDDING_PROVIDER` | Embedding provider | `local` |
+
+See [docs/configuration.md](docs/configuration.md) for full details.
 
 ## Data Ownership
 
 Your memories live in a single SQLite file on your machine. Back up, copy, or delete it freely. No cloud sync, no accounts, no vendor lock-in.
+
+See [docs/operations.md](docs/operations.md) for backup, maintenance, and remote exposure guidance.
+
+## Documentation
+
+- [Configuration Reference](docs/configuration.md) — all environment variables and defaults
+- [MCP Client Setup](docs/mcp-clients.md) — stdio and HTTP client configuration
+- [Operations Guide](docs/operations.md) — backup, maintenance, and remote exposure
 
 ## v1 Scope
 
