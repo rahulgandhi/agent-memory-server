@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
+import { loadConfig } from '../config/index.js';
+import { startStdio } from '../transports/stdio.js';
 
 const program = new Command();
 
@@ -20,8 +22,9 @@ program
 program
   .command('stdio')
   .description('Start the memory server in local stdio MCP mode')
-  .action((_opts) => {
-    console.log('stdio command not yet implemented');
+  .action(async () => {
+    const config = loadConfig();
+    await startStdio(config);
   });
 
 program
