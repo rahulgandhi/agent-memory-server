@@ -3,6 +3,12 @@ import { Command } from 'commander';
 import { loadConfig } from '../config/index.js';
 import { startStdio } from '../transports/stdio.js';
 import { startHttpServer } from '../transports/http.js';
+import { handleRemember } from './remember.js';
+import { handleRecall } from './recall.js';
+import { handleForget } from './forget.js';
+import { handleList } from './list.js';
+import { handleConfirm } from './confirm.js';
+import { handleEdit } from './edit.js';
 
 const program = new Command();
 
@@ -40,49 +46,41 @@ program
   .option('--scope <scope>', 'Memory scope: personal, project, team', 'personal')
   .option('--scope-key <key>', 'Scope key for project or team memories')
   .option('--tags <tags>', 'Comma-separated tags')
-  .action((_content, _opts) => {
-    console.log('remember command not yet implemented');
-  });
+  .action(handleRemember);
 
 program
   .command('recall <query>')
   .description('Search for relevant memories')
   .option('--scope <scope>', 'Filter by scope')
   .option('--scope-key <key>', 'Filter by scope key')
+  .option('--tags <tags>', 'Filter by tags (comma-separated)')
   .option('--limit <n>', 'Maximum results', '10')
-  .action((_query, _opts) => {
-    console.log('recall command not yet implemented');
-  });
+  .option('--json', 'Output as JSON')
+  .action(handleRecall);
 
 program
   .command('forget <id>')
   .description('Remove a memory from future recall')
-  .action((_id, _opts) => {
-    console.log('forget command not yet implemented');
-  });
+  .action(handleForget);
 
 program
   .command('list')
   .description('List stored memories')
-  .option('--scope <scope>', 'Filter by scope')
+  .option('--scope <scope>', 'Filter by scope', 'personal')
+  .option('--scope-key <key>', 'Filter by scope key')
+  .option('--tags <tags>', 'Filter by tags (comma-separated)')
   .option('--stale', 'Show only stale/low-confidence memories')
   .option('--json', 'Output as JSON')
-  .action((_opts) => {
-    console.log('list command not yet implemented');
-  });
+  .action(handleList);
 
 program
   .command('confirm <id>')
   .description('Confirm a memory to refresh its confidence')
-  .action((_id, _opts) => {
-    console.log('confirm command not yet implemented');
-  });
+  .action(handleConfirm);
 
 program
   .command('edit <id> <content>')
   .description('Edit a memory\'s content')
-  .action((_id, _content, _opts) => {
-    console.log('edit command not yet implemented');
-  });
+  .action(handleEdit);
 
 program.parse();
