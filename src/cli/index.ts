@@ -2,6 +2,7 @@
 import { Command } from 'commander';
 import { loadConfig } from '../config/index.js';
 import { startStdio } from '../transports/stdio.js';
+import { startHttpServer } from '../transports/http.js';
 
 const program = new Command();
 
@@ -15,8 +16,14 @@ program
   .description('Start the memory server in remote HTTP mode')
   .option('--host <host>', 'Bind host', '127.0.0.1')
   .option('--port <port>', 'Bind port', '3100')
-  .action((_opts) => {
-    console.log('serve command not yet implemented');
+  .option('--token <token>', 'Bearer token for authentication')
+  .action(async (opts) => {
+    const config = loadConfig({
+      remoteHost: opts.host,
+      remotePort: Number(opts.port),
+      bearerToken: opts.token,
+    });
+    await startHttpServer(config);
   });
 
 program
